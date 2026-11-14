@@ -2,6 +2,24 @@
 
 HireReady is an AI-powered career preparation platform that helps users prepare for interviews and create job-specific ATS-friendly resumes.
 
+## Screenshots
+
+### Login Page
+<img width="1906" height="962" alt="image" src="https://github.com/user-attachments/assets/486f4a5c-3ae2-4a1f-8bd2-e4180bfb58c7" />
+
+### Register Page
+<img width="1882" height="962" alt="image" src="https://github.com/user-attachments/assets/73886dd2-15dd-4580-9a76-fbe02fc89c73" />
+
+### Home
+<img width="1652" height="937" alt="image" src="https://github.com/user-attachments/assets/68e32f60-3add-4e2e-94c9-0f374821af2c" />
+
+### Interview Plan
+<img width="1668" height="967" alt="image" src="https://github.com/user-attachments/assets/e014530e-87f4-4a42-bb02-86a0892291a5" />
+
+### Resume
+<img width="1410" height="877" alt="image" src="https://github.com/user-attachments/assets/6c245169-e0e5-42e0-9d91-3f04becaa41a" />
+
+
 ## Features
 
 - User registration and login
@@ -187,16 +205,12 @@ Never commit your `.env` file or expose API keys publicly.
 
 ```bash
 npm run dev
-npm start
 ```
 
 ### Frontend
 
 ```bash
 npm run dev
-npm run build
-npm run lint
-npm run preview
 ```
 
 ## Security Notes
@@ -206,6 +220,10 @@ npm run preview
 - Use a strong and unique JWT secret.
 - Do not share API keys in screenshots, documentation, or public repositories.
 - Replace placeholder environment values before running the application.
+
+## Author
+ 
+Built by [Divya Sharma](https://github.com/junedivyasharma-wq).
 
 ## License
 
