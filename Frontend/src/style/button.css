@@ -1,0 +1,27 @@
+.button {
+    min-height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button {
+    background: #2f725f;
+}
+
+.primary-button:hover {
+    background: #245c4c;
+    box-shadow: 0 2px 6px rgba(47, 114, 95, 0.2);
+}
+
+.primary-button:focus-visible {
+    outline: 2px solid #8bc4af;
+    outline-offset: 2px;
+}

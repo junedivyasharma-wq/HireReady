@@ -1,0 +1,62 @@
+@import "./style/button.css";
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --font-sans: "Segoe UI", Arial, sans-serif;
+    --color-text: #263a35;
+    --color-muted: #7a8581;
+    --color-primary: #2f725f;
+    --color-primary-hover: #245c4c;
+    --color-border: #dce5e1;
+    --color-surface: #ffffff;
+    --color-page: #ffffff;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-page);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    background: var(--color-page);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--color-text);
+    font-family: var(--font-sans);
+}

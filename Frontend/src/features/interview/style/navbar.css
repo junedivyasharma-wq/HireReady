@@ -1,0 +1,121 @@
+.navbar {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(24px, calc((100% - 980px) / 2));
+    border-bottom: 1px solid #e8edeb;
+    background: #fff;
+}
+
+.navbar-brand,
+.navbar-account-button {
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: #263a35;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.navbar-brand {
+    gap: 7px;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.navbar-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 5px;
+    background: #2f725f;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.navbar-account {
+    position: relative;
+}
+
+.navbar-account-button {
+    gap: 7px;
+    padding: 5px 0;
+    font-size: 12px;
+}
+
+.navbar-account-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border: 1px solid #dce5e1;
+    border-radius: 50%;
+    color: #2f725f;
+}
+
+.navbar-account-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.navbar-chevron {
+    width: 16px;
+    height: 16px;
+    color: #7a8581;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.navbar-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1;
+    min-width: 140px;
+    padding: 5px;
+    border: 1px solid #dce5e1;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(38, 58, 53, 0.1);
+}
+
+.navbar-menu-item {
+    width: 100%;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: transparent;
+    color: #263a35;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+}
+
+.navbar-menu-item:hover:not(:disabled) {
+    background: #edf8f3;
+}
+
+.navbar-menu-item:disabled {
+    color: #a0aaa6;
+    cursor: not-allowed;
+}
+
+.navbar-logout {
+    color: #b42318;
+}
