@@ -31,8 +31,7 @@ if (!apiKey) {
             focus: z.string().describe("The main focus of this day in the preparation plan, e.g. data structures, system design, mock interviews etc."),
             tasks: z.array(z.string()).describe("List of tasks to be done on this day to follow the preparation plan, e.g. read a specific book or article, solve a set of problems, watch a video etc.")
         })).describe("A day-wise preparation plan for the candidate to follow in order to prepare for the interview effectively"),
-        title: z.string().describe("The title of the job for which the interview report is generated"),
-    });
+        title: z.string().describe("The job title taken ONLY from the job description. Use the title stated in the job description if there is one; otherwise infer a short, generic title from the job description's responsibilities alone. Do NOT base it on the candidate's resume or skills. Never include a company name"),    });
 
     const resumeSchema = z.object({
     name: z.string().describe("Candidate's full name exactly as in the resume. Empty string if not found"),
@@ -59,8 +58,7 @@ if (!apiKey) {
         cgpa: z.string().describe("CGPA or percentage exactly as written in the resume. Empty string if not mentioned"),
     })),
     certifications: z.array(z.string()).describe("Certifications from the resume. Empty array if none"),
-    title: z.string().describe("The job title this resume is tailored for, from the job description"),
-    });
+    title: z.string().describe("The job title taken ONLY from the job description. Use the title stated in the job description if there is one; otherwise infer a short, generic title from the job description's responsibilities alone. Do NOT base it on the candidate's resume or skills. Never include a company name"),    });
 
     const resumeJsonSchema = z.toJSONSchema(resumeSchema);
 
@@ -81,6 +79,7 @@ if (!apiKey) {
             - Bullet points: short, start with an action verb, no personal pronouns.
             - Put the most relevant skills and projects for the job first.
             - Use plain text only. No markdown, no emojis, no special symbols.
+            - The "title" field must describe the job in the JOB DESCRIPTION, using only the job description. Ignore the candidate's own past job titles when filling "title".
 
             Resume: ${resume}
             Self Description: ${selfDescription}
@@ -107,7 +106,7 @@ if (!apiKey) {
         const prompt = `Generate an interview report for a candidate with the following details.
         For every technical and behavioral question, do not provide a complete written answer.
         Instead, provide only concise answer guidance and the key points the candidate should cover.
-        Keep each answer field to 2-4 short sentences or bullet-style points.
+        Keep each answer field to 2-4 short sentences or bullet-style points.Set the "title" field using only the job description. Ignore the candidate's own past job titles.
 
         Resume: ${resume}
         Self Description: ${selfDescription}
