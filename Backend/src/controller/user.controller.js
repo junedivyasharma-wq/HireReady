@@ -2,6 +2,7 @@ import {User} from "../model/user.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Blacklist from "../model/blacklist.model.js";
+import { cookieOptions, clearCookieOptions } from "../utils/cookieOptions.js";
 
 const registerUser=async(req,res)=>{
     const {username, email,password}=req.body;
@@ -38,7 +39,7 @@ const registerUser=async(req,res)=>{
         {expiresIn: "1d"}
     )
 
-    res.cookie("token",token)
+    res.cookie("token", token, cookieOptions);
 
     return res.status(201).json({
         user:{
@@ -81,7 +82,8 @@ const loginUser=async(req,res)=>{
     )
 
 
-    res.cookie("token",token)
+
+    res.cookie("token",token, cookieOptions);
 
     return res.status(200).json({
         user:{
@@ -100,7 +102,7 @@ const logoutUser= async(req,res)=>{
         await Blacklist.create({token});
     }
 
-    res.clearCookie("token");
+    res.clearCookie("token", clearCookieOptions);
 
     return res.status(200).json({
         message:"User logged out successfully"
