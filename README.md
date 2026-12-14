@@ -6,11 +6,9 @@ HireReady helps candidates prepare for interviews based on a specific job descri
 
 The application is deployed with its frontend on Vercel and backend on Render.
 
-- **Frontend (Vercel):** [https://hire-ready-tawny.vercel.app]
-- **Backend (Render):** [https://hireready-api-zb6t.onrender.com]
-- **Backend health check:** `https://hireready-api-zb6t.onrender.com/health` — returns `ok` when the backend is available.
-
-Replace the deployment URL placeholders above with the deployed application URLs.
+- **Frontend (Vercel):** [hire-ready-tawny.vercel.app](https://hire-ready-tawny.vercel.app)
+- **Backend (Render):** [hireready-api-zb6t.onrender.com](https://hireready-api-zb6t.onrender.com)
+- **Backend health check:** [hireready-api-zb6t.onrender.com/health](https://hireready-api-zb6t.onrender.com/health) — returns `ok` when the backend is available.
 
 ## Features
 
@@ -216,6 +214,13 @@ All paths below are relative to the backend origin. Protected endpoints require 
 |---|---|---|---|
 | `GET` | `/health` | Return `ok` when the Express application is responding. | Public |
 
+## Input Requirements
+
+- Resume uploads must have the PDF MIME type and be no larger than 3 MB.
+- Interview preparation requires a job description and either a resume PDF or a self-description.
+- Resume generation requires a resume PDF and a job description; a self-description is optional.
+- Job descriptions are limited to 6,000 characters and self-descriptions to 3,000 characters.
+
 ## Available Scripts
 
 Run each command from its respective `Backend` or `Frontend` directory.
@@ -243,14 +248,14 @@ Run each command from its respective `Backend` or `Frontend` directory.
 
 1. Import the repository into Vercel and set the project **Root Directory** to `Frontend`.
 2. Use `npm run build` as the **Build Command** and `dist` as the **Output Directory**.
-3. Set `VITE_API_URL` to the deployed Render backend origin.
+3. Set `VITE_API_URL` to `https://hireready-api-zb6t.onrender.com`.
 4. Deploy. The included `vercel.json` rewrites application routes to `index.html` for client-side routing.
 
 ### Backend — Render
 
 1. Create a Render web service from the repository and set its **Root Directory** to `Backend`.
 2. Use `npm install` as the **Build Command** and `npm start` as the **Start Command**.
-3. Configure `MONGO_URI`, `JWT_SECRET_KEY`, `GOOGLE_GEN_API_KEY`, and `FRONTEND_URL` in the Render environment. Set `FRONTEND_URL` to the exact deployed Vercel origin (not a path). Set `NODE_ENV` to `production`; Render supplies `PORT`.
+3. Configure `MONGO_URI`, `JWT_SECRET_KEY`, `GOOGLE_GEN_API_KEY`, and `FRONTEND_URL` in the Render environment. Set `FRONTEND_URL` to `https://hire-ready-tawny.vercel.app`. Set `NODE_ENV` to `production`; Render supplies `PORT`.
 4. Make sure the configured MongoDB database is reachable by the Render service. The server connects to MongoDB before it starts listening.
 5. Set the Vercel project's `VITE_API_URL` to the Render service origin, then redeploy the frontend so the value is included in its build.
 
