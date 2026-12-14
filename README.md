@@ -1,64 +1,274 @@
-# HireReady
+HireReady
 
-HireReady is an AI-powered career preparation platform that helps users prepare for interviews and create job-specific ATS-friendly resumes.
+HireReady is an AI-powered interview preparation and ATS-friendly resume generation platform. It helps candidates prepare for a specific job by analyzing their resume and the job description, generating interview guidance, identifying skill gaps, and tailoring a resume using only the information provided by the candidate.
 
-## Screenshots
-
-### Login Page
-<img width="1906" height="962" alt="image" src="https://github.com/user-attachments/assets/486f4a5c-3ae2-4a1f-8bd2-e4180bfb58c7" />
-
-### Register Page
-<img width="1882" height="962" alt="image" src="https://github.com/user-attachments/assets/73886dd2-15dd-4580-9a76-fbe02fc89c73" />
-
-### Home
-<img width="1652" height="937" alt="image" src="https://github.com/user-attachments/assets/68e32f60-3add-4e2e-94c9-0f374821af2c" />
-
-### Interview Plan
-<img width="1668" height="967" alt="image" src="https://github.com/user-attachments/assets/e014530e-87f4-4a42-bb02-86a0892291a5" />
-
-### Resume
-<img width="1410" height="877" alt="image" src="https://github.com/user-attachments/assets/6c245169-e0e5-42e0-9d91-3f04becaa41a" />
+Live Demo
 
 
-## Features
 
-- User registration and login
-- Secure cookie-based authentication
-- Generate personalised interview preparation plans
-- Generate technical and behavioural interview questions
-- Receive interview scores and preparation guidance
-- Upload resumes in PDF format
-- Generate ATS-friendly resumes based on a job description
-- Download generated resumes as PDF files
-- View previous interview reports
-- User profile and report history
 
-## Tech Stack
 
-### Frontend
+Frontend: https://hire-ready-tawny.vercel.app
 
-- React
-- React Router
-- Vite
-- Axios
-- CSS
 
-### Backend
 
-- Node.js
-- Express
-- MongoDB
-- Mongoose
-- JWT
-- Google GenAI
-- Multer
-- PDFKit
-- Zod
+Backend API: https://hireready-api-zb6t.onrender.com
 
-## Project Structure
 
-```text
-Gen-ai/
+
+Health Check: https://hireready-api-zb6t.onrender.com/health
+
+
+
+
+
+
+
+Features
+
+
+
+AI Interview Preparation
+
+
+
+
+
+Generate a job-specific interview preparation report using a resume and job description.
+
+
+
+Provide technical and behavioral interview questions.
+
+
+
+Explain the intention behind each question and provide concise answer guidance.
+
+
+
+Calculate a profile-to-job match score.
+
+
+
+Identify skill gaps and classify their severity.
+
+
+
+Generate a day-wise preparation plan.
+
+
+
+Save reports so users can view their previous interview preparation history.
+
+
+
+ATS-Friendly Resume Generation
+
+
+
+
+
+Upload an existing resume in PDF format.
+
+
+
+Generate a job-tailored resume using the resume, optional self-description, and job description.
+
+
+
+Prioritize relevant skills and projects while keeping the content grounded in the candidate's provided information.
+
+
+
+Preview the generated resume and download it as a PDF.
+
+
+
+User Accounts
+
+
+
+
+
+User registration and login.
+
+
+
+Cookie-based authentication using JWT.
+
+
+
+Protected routes for authenticated users.
+
+
+
+User profile and interview report history.
+
+
+
+Tech Stack
+
+
+
+
+
+
+
+Area
+
+
+
+Technologies
+
+
+
+
+
+Frontend
+
+
+
+React, Vite, React Router, Axios, CSS
+
+
+
+
+
+Backend
+
+
+
+Node.js, Express.js
+
+
+
+
+
+Database
+
+
+
+MongoDB, Mongoose
+
+
+
+
+
+AI
+
+
+
+Google GenAI SDK (Gemini)
+
+
+
+
+
+Authentication
+
+
+
+JWT, bcryptjs, cookie-parser
+
+
+
+
+
+File Upload
+
+
+
+Multer
+
+
+
+
+
+PDF Processing & Generation
+
+
+
+pdf-parse, PDFKit
+
+
+
+
+
+Validation
+
+
+
+Zod, zod-to-json-schema
+
+
+
+
+
+Deployment
+
+
+
+Vercel (Frontend), Render (Backend)
+
+
+
+Application Flow
+
+
+
+
+
+Register or log in to your account.
+
+
+
+Enter the target job description.
+
+
+
+Upload your resume in PDF format and/or provide a self-description, depending on the feature.
+
+
+
+Generate an AI interview preparation report or an ATS-friendly resume.
+
+
+
+Review the generated questions, answer guidance, match score, skill gaps, and preparation plan.
+
+
+
+Download the generated resume as a PDF or revisit saved interview reports from your profile.
+
+
+
+Screenshots
+
+
+
+Login Page
+
+
+
+Register Page
+
+
+
+Home
+
+
+
+Interview Plan
+
+
+
+Resume
+
+
+
+Project Structure
+
+HireReady/
 ├── Backend/
 │   ├── src/
 │   │   ├── config/
@@ -67,164 +277,533 @@ Gen-ai/
 │   │   ├── model/
 │   │   ├── routes/
 │   │   ├── services/
-│   │   └── utils/
-│   ├── .env
-│   ├── .gitignore
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── index.js
+│   ├── .env.example
 │   └── package.json
 │
 └── Frontend/
-    ├── src/
-    │   ├── features/
-    │   ├── style/
-    │   └── App.jsx
     ├── public/
-    ├── .gitignore
+    ├── src/
+    │   └── features/
+    ├── .env.example
     └── package.json
-```
 
-## Prerequisites
 
-Make sure you have the following installed:
 
-- Node.js 18 or later
-- npm
-- MongoDB database
-- Google GenAI API key
+Run Locally
 
-## Installation
 
-Clone the repository:
 
-```bash
-git clone <your-repository-url>
-cd Gen-ai
-```
+Prerequisites
 
-### Backend setup
 
-```bash
+
+
+
+Node.js 20 or later
+
+
+
+npm
+
+
+
+A MongoDB database
+
+
+
+A Google Gemini API key
+
+
+
+1. Clone the repository
+
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd HireReady
+
+
+
+2. Configure and run the backend
+
 cd Backend
 npm install
-```
 
-Create a `.env` file inside the `Backend` directory:
+Create a .env file in the Backend directory:
 
-```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET_KEY=your_jwt_secret
 GOOGLE_GEN_API_KEY=your_google_genai_api_key
-```
+FRONTEND_URL=http://localhost:5173
 
-Start the backend development server:
+Start the backend:
 
-```bash
 npm run dev
-```
 
-The backend will run on:
+The backend runs locally at http://localhost:5000.
 
-```text
-http://localhost:5000
-```
-
-### Frontend setup
+3. Configure and run the frontend
 
 Open another terminal:
 
-```bash
 cd Frontend
 npm install
+
+Create a .env file in the Frontend directory:
+
+VITE_API_URL=http://localhost:5000
+
+Start the frontend:
+
 npm run dev
-```
 
-The frontend will run on:
+The frontend runs locally at http://localhost:5173.
 
-```text
-http://localhost:5173
-```
+Deployment
 
-## Main API Routes
+The application is deployed as two separate services.
 
-### Authentication
+Frontend — Vercel
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/v1/auth/register` | Register a new user |
-| POST | `/api/v1/auth/login` | Log in a user |
-| POST | `/api/v1/auth/logout` | Log out a user |
-| GET | `/api/v1/auth/getme` | Get the authenticated user |
+Deploy the Frontend directory as the Vercel project root.
 
-### Interview Preparation
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/v1/interview` | Generate an interview preparation report |
-| GET | `/api/v1/interview` | Get all interview reports |
-| GET | `/api/v1/interview/report/:interviewId` | Get a specific interview report |
 
-### ATS Resume
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/v1/interview/resume` | Generate an ATS-friendly resume |
-| POST | `/api/v1/interview/resume/pdf` | Download the generated resume as a PDF |
 
-## Resume Upload Requirements
+Framework preset: Vite
 
-- Only PDF files are accepted
-- Maximum file size: 3 MB
-- A resume is required for ATS resume generation
-- Interview preparation can use a resume, self-description, or both
 
-## Frontend Routes
 
-| Route | Description |
-|---|---|
-| `/login` | Login page |
-| `/register` | Registration page |
-| `/` | Interview preparation and ATS resume generation |
-| `/interview/:interviewId` | Interview report |
-| `/resume` | Generated ATS resume |
-| `/profile` | User profile and report history |
+Root directory: Frontend
 
-## Environment Variables
 
-The following variables are required by the backend:
 
-- `PORT` — Backend server port
-- `MONGO_URI` — MongoDB connection string
-- `JWT_SECRET_KEY` — Secret used to sign authentication tokens
-- `GOOGLE_GEN_API_KEY` — Google GenAI API key
+Build command: npm run build
 
-Never commit your `.env` file or expose API keys publicly.
 
-## Available Scripts
 
-### Backend
+Output directory: dist
 
-```bash
-npm run dev
-```
 
-### Frontend
 
-```bash
-npm run dev
-```
+Environment variable:
 
-## Security Notes
+VITE_API_URL=https://YOUR-RENDER-BACKEND.onrender.com
 
-- Keep all secrets inside environment variables.
-- Do not commit `.env` files.
-- Use a strong and unique JWT secret.
-- Do not share API keys in screenshots, documentation, or public repositories.
-- Replace placeholder environment values before running the application.
+Set the value to the deployed Render backend URL, without adding an API route suffix.
 
-## Author
- 
-Built by [Divya Sharma](https://github.com/junedivyasharma-wq).
+Backend — Render
 
-## License
+Create a Web Service using the Backend directory as its root directory.
+
+
+
+
+
+Root directory: Backend
+
+
+
+Build command: npm install
+
+
+
+Start command: npm start
+
+Configure these environment variables in the Render dashboard:
+
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET_KEY=your_jwt_secret
+GOOGLE_GEN_API_KEY=your_google_genai_api_key
+FRONTEND_URL=https://YOUR-VERCEL-DOMAIN.vercel.app
+
+Render provides the PORT environment variable, which the backend reads automatically. The backend also exposes a health-check endpoint at /health.
+
+After setting or changing environment variables, redeploy the relevant service if required. Make sure FRONTEND_URL exactly matches the deployed frontend origin so credentialed cross-origin requests and cookie-based authentication can work.
+
+API Endpoints
+
+All API endpoints are prefixed with /api/v1.
+
+Authentication — /api/v1/auth
+
+
+
+
+
+
+
+Method
+
+
+
+Endpoint
+
+
+
+Description
+
+
+
+
+
+POST
+
+
+
+/register
+
+
+
+Register a user
+
+
+
+
+
+POST
+
+
+
+/login
+
+
+
+Log in a user
+
+
+
+
+
+POST
+
+
+
+/logout
+
+
+
+Log out a user
+
+
+
+
+
+GET
+
+
+
+/getme
+
+
+
+Get the authenticated user's details
+
+
+
+Interview Preparation — /api/v1/interview
+
+
+
+
+
+
+
+Method
+
+
+
+Endpoint
+
+
+
+Description
+
+
+
+
+
+POST
+
+
+
+/
+
+
+
+Generate and save an interview preparation report
+
+
+
+
+
+GET
+
+
+
+/
+
+
+
+Get the authenticated user's interview reports
+
+
+
+
+
+GET
+
+
+
+/report/:interviewId
+
+
+
+Get a specific interview report
+
+
+
+
+
+POST
+
+
+
+/resume
+
+
+
+Generate an ATS-friendly resume
+
+
+
+
+
+POST
+
+
+
+/resume/pdf
+
+
+
+Generate and download the resume as a PDF
+
+
+
+Health Check
+
+
+
+
+
+
+
+Method
+
+
+
+Endpoint
+
+
+
+Description
+
+
+
+
+
+GET
+
+
+
+/health
+
+
+
+Check whether the backend is responding
+
+
+
+Input Requirements
+
+
+
+
+
+Resume uploads must be PDF files.
+
+
+
+The maximum accepted PDF file size is 3 MB.
+
+
+
+Interview preparation requires a job description and either a resume or a self-description.
+
+
+
+ATS resume generation requires a PDF resume and a job description; a self-description is optional.
+
+
+
+The job description must not exceed 6,000 characters.
+
+
+
+The self-description must not exceed 3,000 characters.
+
+
+
+Environment Variables
+
+
+
+Backend
+
+
+
+
+
+
+
+Variable
+
+
+
+Purpose
+
+
+
+
+
+PORT
+
+
+
+Port used by the Express server; Render supplies this in deployment
+
+
+
+
+
+MONGO_URI
+
+
+
+MongoDB connection string
+
+
+
+
+
+JWT_SECRET_KEY
+
+
+
+Secret used to sign JWTs
+
+
+
+
+
+GOOGLE_GEN_API_KEY
+
+
+
+Google GenAI API key
+
+
+
+
+
+FRONTEND_URL
+
+
+
+Allowed frontend origin for credentialed CORS requests
+
+
+
+Frontend
+
+
+
+
+
+
+
+Variable
+
+
+
+Purpose
+
+
+
+
+
+VITE_API_URL
+
+
+
+Base URL of the backend API
+
+Never commit .env files or expose API keys, database credentials, or JWT secrets in the repository.
+
+Available Scripts
+
+
+
+Backend
+
+npm run dev    # Start the development server with nodemon
+npm start      # Start the production server
+
+
+
+Frontend
+
+npm run dev    # Start the Vite development server
+npm run build  # Build the frontend for production
+npm run preview
+npm run lint
+
+
+
+Security
+
+
+
+
+
+Secrets are configured through environment variables.
+
+
+
+Passwords are hashed using bcryptjs.
+
+
+
+JWT-based authentication is used with cookies.
+
+
+
+Protected backend routes require authentication.
+
+
+
+File uploads are restricted to PDF files with a 3 MB size limit.
+
+
+
+Author
+
+Built by Divya Sharma.
+
+License
 
 This project is for learning and development purposes.
