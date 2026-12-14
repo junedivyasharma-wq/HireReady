@@ -8,7 +8,7 @@ const registerUser=async(req,res)=>{
     const {username, email,password}=req.body;
 
     if(!username || !email || !password){
-        return res.status(404).json({
+        return res.status(400).json({
             "message":"Please provide  all the details",
         })
     }
@@ -55,6 +55,12 @@ const registerUser=async(req,res)=>{
 
 const loginUser=async(req,res)=>{
     const {email, password}= req.body;
+
+    if(!email || !password){
+    return res.status(400).json({
+        message:"Please provide email and password",
+    })
+    }
 
     const user= await User.findOne({email});
 

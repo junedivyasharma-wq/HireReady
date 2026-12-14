@@ -27,6 +27,12 @@ const generateInterviewReportController = async (req, res) => {
                 message: "job description is required",
             });
         }
+        
+        if (jobDescription.length > 6000 || (selfDescription && selfDescription.length > 3000)) {
+            return res.status(400).json({
+                message: "Job description or self description is too long",
+            });
+        }
 
         const resumeText = await getResumeText(req.file);
 
@@ -108,6 +114,11 @@ const generateResumeController = async (req, res) => {
         }
         if (!jobDescription) {
             return res.status(400).json({ message: "job description is required" });
+        }
+        if (jobDescription.length > 6000 || (selfDescription && selfDescription.length > 3000)) {
+        return res.status(400).json({
+            message: "Job description or self description is too long",
+        });
         }
 
         const resumeText = await getResumeText(req.file);   
